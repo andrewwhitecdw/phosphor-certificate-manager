@@ -1271,18 +1271,11 @@ void Manager::reloadOrReset(const std::string& unit)
 bool Manager::isCertificateUnique(const std::string& filePath,
                                   const Certificate* const certToDrop)
 {
-    if (std::any_of(
+    return std::none_of(
             installedCerts.begin(), installedCerts.end(),
             [&filePath, certToDrop](const std::unique_ptr<Certificate>& cert) {
                 return cert.get() != certToDrop && cert->isSame(filePath);
-            }))
-    {
-        return false;
-    }
-    else
-    {
-        return true;
-    }
+            });
 }
 
 uint64_t Manager::allocId(uint64_t id)
