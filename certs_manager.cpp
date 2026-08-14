@@ -799,7 +799,7 @@ EVPPkeyPtr Manager::generateRSAKeyPair(const int64_t keyBitLength)
     EVP_PKEY* pKey = nullptr;
     if (EVP_PKEY_keygen(ctx.get(), &pKey) <= 0)
     {
-        lg2::error("Error occurred during generate EC key");
+        lg2::error("Error occurred during generate RSA key");
         ERR_print_errors_fp(stderr);
         elog<InternalFailure>();
     }
