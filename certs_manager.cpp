@@ -369,7 +369,7 @@ std::vector<sdbusplus::object_path> Manager::installAll(
 
     // Atomically install all the certificates
     fs::path tempPath = Certificate::generateUniqueFilePath(authorityStore);
-    fs::create_directory(tempPath);
+    fs::create_directories(tempPath);
     // Copies the authorities list
     Certificate::copyCertificate(sourceFile,
                                  tempPath / defaultAuthoritiesListFileName);
