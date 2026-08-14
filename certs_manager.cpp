@@ -454,7 +454,6 @@ void Manager::deleteAll()
     if (certType == CertificateType::securebootDatabase)
     {
         certIdUnused.clear();
-        certIdCounter = 1;
     }
 
     if (sigManager)
