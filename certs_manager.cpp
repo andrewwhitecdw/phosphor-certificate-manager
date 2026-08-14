@@ -465,7 +465,7 @@ void Manager::deleteAll()
 
 void Manager::deleteCertificate(const Certificate* const certificate)
 {
-    const std::vector<std::unique_ptr<Certificate>>::iterator& certIt =
+    std::vector<std::unique_ptr<Certificate>>::iterator certIt =
         std::find_if(installedCerts.begin(), installedCerts.end(),
                      [certificate](const std::unique_ptr<Certificate>& cert) {
                          return (cert.get() == certificate);
