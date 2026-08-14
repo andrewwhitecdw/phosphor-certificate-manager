@@ -39,6 +39,7 @@
 #include <cstring>
 #include <exception>
 #include <fstream>
+#include <sstream>
 #include <utility>
 namespace phosphor::certs
 {
