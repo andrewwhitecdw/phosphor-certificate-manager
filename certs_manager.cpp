@@ -537,7 +537,7 @@ std::string Manager::generateCSR(
     if (pid == -1)
     {
         lg2::error("Error occurred during forking process");
-        report<InternalFailure>();
+        elog<InternalFailure>();
     }
     else if (pid == 0)
     {
